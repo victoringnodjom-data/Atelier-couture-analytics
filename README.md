@@ -1,6 +1,6 @@
 # Atelier Couture Analytics
 
-Projet data de bout en bout pour un atelier de prêt-à-porter au Cameroun: comprendre le métier, modéliser les données, construire la base et répondre aux questions de la direction.
+Projet data de bout en bout pour un atelier de confection textile, de broderie et impression au Cameroun: comprendre le métier, modéliser les données, construire la base et répondre aux questions de la direction.
 
 **Outils:** Merise, MySQL, SQL, Python, Flask
 
