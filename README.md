@@ -2,7 +2,7 @@
 
 Projet data de bout en bout pour un atelier de confection textile, de broderie et impression au Cameroun: comprendre le métier, modéliser les données, construire la base et répondre aux questions de la direction.
 
-**Outils:** Merise, MySQL, SQL, Python, Flask
+**Outils:** Modelisation des données (MCD et MLD) avec looping, SQL avec MySQL8, Python, Flask
 
 ![Chaîne principale du modèle de données](02-modele-entite-association/mcd-0-chaine-principale.png)
 
