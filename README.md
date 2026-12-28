@@ -17,7 +17,7 @@ L'atelier est dirigé à distance. La direction doit savoir quoi produire, ce qu
 | [00. Questionnaire](00-questionnaire/questionnaire-fil-metier.md) | Un questionnaire standard, réutilisable pour d'autres projets | 40 questions |
 | [01. Fiche métier](01-fiche-metier/README.md) | Décrire les acteurs, les processus et les règles | 6 acteurs, 5 questions de direction |
 | [02. Modèle entité-association](02-modele-entite-association/README.md) | Choisir les entités et leurs liens | 66 entités, 110 associations |
-| [03. Modèle relationnel](03-modele-relationnel/README.md) | Transformer le modèle en tables | 81 tables, 128 clés étrangères |
+| [03. Modèle relationnel](03-modele-relationnel/README.md) | Transformer le modèle en tables | 82 tables, 131 clés étrangères |
 | [04. Base de démonstration](04-base-de-demonstration/README.md) | Créer la base, protéger les règles, répondre en SQL | 30 tables à essayer |
 | [05. Plateforme](05-plateforme/README.md) | Saisir les données à la source: boutique, commandes, stock, livraisons, planning | 8 écrans |
 | [06. Python](06-python/README.md) | Écrire les règles du métier, les vérifier, interroger la base | 3 fichiers à lancer, 6 essais |
