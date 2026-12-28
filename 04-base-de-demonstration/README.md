@@ -1,6 +1,6 @@
 # Base de démonstration
 
-Le script [atelier_demo.sql](atelier_demo.sql) crée 30 tables sur 81, 40 clés étrangères, 17 contraintes de contrôle, 7 déclencheurs et 5 vues, puis ajoute des données inventées. Ce sont les tables qui répondent aux questions de la direction.
+Le script [atelier_demo.sql](atelier_demo.sql) crée 30 tables sur 82, 40 clés étrangères, 17 contraintes de contrôle, 7 déclencheurs et 5 vues, puis ajoute des données inventées. Ce sont les tables qui répondent aux questions de la direction.
 
 ## L'exécuter
 

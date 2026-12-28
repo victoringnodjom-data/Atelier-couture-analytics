@@ -1,6 +1,6 @@
 # Modèle relationnel
 
-Les 66 entités deviennent 81 tables et 128 clés étrangères.
+Les 67 entités deviennent 82 tables et 131 clés étrangères.
 
 ![Chaîne principale](mld-0-chaine-principale.png)
 
@@ -8,8 +8,8 @@ Les 66 entités deviennent 81 tables et 128 clés étrangères.
 
 | Règle | Avant | Après | Exemple |
 |---|---|---|---|
-| Une entité devient une table | 66 entités | 66 tables | CLIENT, COMMANDE, MODELE. L'identifiant devient la clé primaire. |
-| Une association avec un maximum de 1 devient une clé étrangère | 95 associations | 95 clés étrangères | Passer (0,n et 1,1): COMMANDE reçoit #id_client. Avec un minimum de 0, la clé est facultative. |
+| Une entité devient une table | 67 entités | 67 tables | CLIENT, COMMANDE, MODELE. L'identifiant devient la clé primaire. |
+| Une association avec un maximum de 1 devient une clé étrangère | 98 associations | 98 clés étrangères | Passer (0,n et 1,1): COMMANDE reçoit #id_client. Avec un minimum de 0, la clé est facultative. |
 | Une association n,n devient une table | 15 associations | 15 tables | Contenir devient LIGNE_COMMANDE. Sa clé primaire réunit celles de COMMANDE et de VARIANTE. |
 | Un héritage devient une clé partagée | 3 sous-types | 3 clés étrangères | EMPLOYE, LIVREUR et CLIENT reprennent l'identifiant de PERSONNE sous leur propre nom. |
 

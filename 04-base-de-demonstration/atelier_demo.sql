@@ -16,6 +16,8 @@ CREATE TABLE personne (
   email         VARCHAR(80),
   statut_compte VARCHAR(12) NOT NULL,
   date_creation DATE NOT NULL,
+  fin_code      DATETIME,
+  demande_code  DATETIME,
   PRIMARY KEY (id_personne),
   CONSTRAINT uq_personne_email UNIQUE (email)
 ) ENGINE=InnoDB;
@@ -119,6 +121,7 @@ CREATE TABLE livreur (
   adresse_base    VARCHAR(80),
   prix_ramassage  DECIMAL(12,0),
   date_validation DATE,
+  groupe_whatsapp VARCHAR(60),
   PRIMARY KEY (id_livreur),
   CONSTRAINT fk_livreur_id_livreur FOREIGN KEY (id_livreur) REFERENCES personne (id_personne)
 ) ENGINE=InnoDB;
@@ -144,6 +147,8 @@ CREATE TABLE modele (
   marge         DECIMAL(10,2),
   autres_frais  DECIMAL(12,0),
   composition   VARCHAR(250),
+  public_vise   VARCHAR(10),
+  sur_commande  BOOLEAN,
   PRIMARY KEY (code_modele)
 ) ENGINE=InnoDB;
 
@@ -556,16 +561,16 @@ GROUP BY mois;
 
 START TRANSACTION;
 
-INSERT INTO personne (id_personne, nom, telephone, email, statut_compte, date_creation) VALUES
-  (1, 'Personne administratrice', '600000001', 'admin@example.com', 'actif', '2026-10-01'),
-  (2, 'Responsable exemple', '600000002', 'responsable@example.com', 'actif', '2026-10-01'),
-  (3, 'Employée exemple 1', '600000003', 'employee1@example.com', 'actif', '2026-10-01'),
-  (4, 'Employée exemple 2', '600000004', 'employee2@example.com', 'actif', '2026-10-01'),
-  (5, 'Livreur exemple 1', '600000005', 'livreur1@example.com', 'actif', '2026-10-01'),
-  (6, 'Livreur exemple 2', '600000006', 'livreur2@example.com', 'actif', '2026-10-01'),
-  (7, 'Cliente exemple 1', '600000007', 'cliente1@example.com', 'actif', '2026-10-01'),
-  (8, 'Client exemple 2', '600000008', 'client2@example.com', 'actif', '2026-10-01'),
-  (9, 'Gardienne du téléphone', '600000009', 'encaissement@example.com', 'actif', '2026-10-01');
+INSERT INTO personne (id_personne, nom, telephone, email, statut_compte, date_creation, fin_code, demande_code) VALUES
+  (1, 'Personne administratrice', '600000001', 'admin@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (2, 'Responsable exemple', '600000002', 'responsable@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (3, 'Employée exemple 1', '600000003', 'employee1@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (4, 'Employée exemple 2', '600000004', 'employee2@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (5, 'Livreur exemple 1', '600000005', 'livreur1@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (6, 'Livreur exemple 2', '600000006', 'livreur2@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (7, 'Cliente exemple 1', '600000007', 'cliente1@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (8, 'Client exemple 2', '600000008', 'client2@example.com', 'actif', '2026-10-01', NULL, NULL),
+  (9, 'Gardienne du téléphone', '600000009', 'encaissement@example.com', 'actif', '2026-10-01', NULL, NULL);
 
 INSERT INTO couleur (id_couleur, nom) VALUES
   (1, 'Bleu'),
@@ -642,19 +647,19 @@ INSERT INTO employe (id_employe, poste, salaire_base, date_entree, date_depart, 
   (3, 'Couturière', 60000, '2026-10-01', NULL, NULL),
   (4, 'Couturière', 60000, '2026-10-15', NULL, NULL);
 
-INSERT INTO livreur (id_livreur, type_livreur, adresse_base, prix_ramassage, date_validation) VALUES
-  (5, 'livreur', 'Makepe', 500, '2026-10-10'),
-  (6, 'livreur', 'Mendong', 500, '2026-10-12');
+INSERT INTO livreur (id_livreur, type_livreur, adresse_base, prix_ramassage, date_validation, groupe_whatsapp) VALUES
+  (5, 'livreur', 'Makepe', 500, '2026-10-10', NULL),
+  (6, 'livreur', 'Mendong', 500, '2026-10-12', NULL);
 
 INSERT INTO client (id_client, origine, consentement, date_consentement, accord_relance, date_relance) VALUES
   (7, 'boutique', 1, '2026-10-05 10:00:00', 1, NULL),
   (8, 'whatsapp', 1, '2026-10-05 10:00:00', NULL, NULL);
 
-INSERT INTO modele (code_modele, nom, type_vetement, prix_vente, date_creation, en_vente, marge, autres_frais, composition) VALUES
-  ('PAN-001', 'Pantalon 4 poches', 'pantalon', 6500, '2026-10-05', 1, NULL, NULL, NULL),
-  ('CHE-001', 'Chemise en lin', 'chemise', 7500, '2026-10-12', 1, NULL, NULL, NULL),
-  ('ROB-001', 'Robe droite', 'robe', 9000, '2026-10-20', 1, NULL, NULL, NULL),
-  ('VES-001', 'Veste légère', 'autre', 12000, '2026-12-15', 0, NULL, NULL, NULL);
+INSERT INTO modele (code_modele, nom, type_vetement, prix_vente, date_creation, en_vente, marge, autres_frais, composition, public_vise, sur_commande) VALUES
+  ('PAN-001', 'Pantalon 4 poches', 'pantalon', 6500, '2026-10-05', 1, NULL, NULL, NULL, NULL, NULL),
+  ('CHE-001', 'Chemise en lin', 'chemise', 7500, '2026-10-12', 1, NULL, NULL, NULL, NULL, NULL),
+  ('ROB-001', 'Robe droite', 'robe', 9000, '2026-10-20', 1, NULL, NULL, NULL, NULL, NULL),
+  ('VES-001', 'Veste légère', 'autre', 12000, '2026-12-15', 0, NULL, NULL, NULL, NULL, NULL);
 
 INSERT INTO depot (id_depot, nom, adresse, id_ville) VALUES
   (1, 'Atelier', 'Makepe', 1),

@@ -1,6 +1,6 @@
 # Modèle entité-association
 
-66 entités et 110 associations, en notation Merise.
+67 entités et 113 associations, en notation Merise.
 
 ![Chaîne principale](mcd-0-chaine-principale.png)
 
